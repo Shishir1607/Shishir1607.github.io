@@ -302,3 +302,5 @@ body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg
 @media(max-width:900px){.flow ol{grid-template-columns:1fr 1fr;gap:16px}.flow li+li::before,.flow li+li::after{display:none}}
 @media(max-width:520px){.flow ol{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.flow *,.flow li::after{animation:none!important}}
+@media(max-width:520px){.details.across{grid-template-columns:minmax(0,1fr)}}
+.graph>.skill{background:color-mix(in srgb,var(--bg) 88%,transparent);border-radius:8px;padding:1px 7px}

@@ -78,10 +78,11 @@ document.querySelectorAll('canvas[data-kind]').forEach(c=>add(c,c.dataset.kind))
   const SKILLS={c:'Embedded C',esp:'ESP32',sig:'Signals',py:'Python',hdl:'Verilog'};
   const NODES=[['jarvis','Jarvis',['py']],['radar','Radar and wearables',['py','sig','esp']],['net','Power manager',['hdl','py']],['oxygen','Oxygen monitor',['c']],['heart','Heartbeat sensor',['sig','esp']],['arm','Robotic arm',['esp']],['lifi','Li-Fi link',['esp','sig']]];
   const order=['hdl','py','c','sig','esp'],rows=['net','jarvis','radar','oxygen','heart','lifi','arm'];
+  const sx=matchMedia('(max-width:900px)').matches?.27:.2;
   const at=(x,y)=>`style="left:${x*100}%;top:${y*100}%"`;
   const sy=Object.fromEntries(order.map((k,i)=>[k,.14+i*.18])),py=Object.fromEntries(rows.map((k,i)=>[k,.07+i*.143]));
-  box.insertAdjacentHTML('beforeend',order.map(k=>`<span class="skill" ${at(.2,sy[k])}>${SKILLS[k]}</span>`).join('')+NODES.map(([id,name])=>`<a class="node" href="#projects/${id}" data-id="${id}" ${at(.5,py[id])}>${name}</a>`).join('')+`<span class="me" ${at(.93,.5)}>Me</span>`);
-  for(const[id,,uses]of NODES){for(const k of uses)net.state.edges.push([[.2,sy[k]],[.5,py[id]],id]);net.state.edges.push([[.5,py[id]],[.93,.5],id])}
+  box.insertAdjacentHTML('beforeend',order.map(k=>`<span class="skill" ${at(sx,sy[k])}>${SKILLS[k]}</span>`).join('')+NODES.map(([id,name])=>`<a class="node" href="#projects/${id}" data-id="${id}" ${at(.5,py[id])}>${name}</a>`).join('')+`<span class="me" ${at(.93,.5)}>Me</span>`);
+  for(const[id,,uses]of NODES){for(const k of uses)net.state.edges.push([[sx,sy[k]],[.5,py[id]],id]);net.state.edges.push([[.5,py[id]],[.93,.5],id])}
   const light=id=>{net.state.on=id;redraw()};
   box.querySelectorAll('.node').forEach(a=>{a.onpointerenter=a.onfocus=()=>light(a.dataset.id);a.onpointerleave=a.onblur=()=>light()});
   let turn=0;setInterval(()=>{if(paused||document.hidden||box.querySelector('.node:hover,.node:focus'))return;const id=rows[turn++%rows.length];net.state.on=id;box.querySelectorAll('.node').forEach(a=>a.classList.toggle('on',a.dataset.id===id))},1800);
@@ -149,7 +150,7 @@ function route(){
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===view));
     if(p)showProject(p);
     document.querySelectorAll('.bar nav a').forEach(a=>a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    document.title=(p?p.title+' | ':NAMES[page]?NAMES[page]+' | ':'')+'Shishir G';
+    document.title=p||NAMES[page]?(p?p.title:NAMES[page])+' | Shishir G':'Shishir G | Embedded systems and firmware';
     scrollTo(0,0);all();
     if(!first){const h=document.querySelector('.view.on h1');h.tabIndex=-1;h.focus({preventScroll:true})}
   };
@@ -186,16 +187,16 @@ let typing=0;
 const go=h=>{location.hash=h};
 const RULES=[
  [/theme|\blights?\b(?! link)|\bdark\b/,()=>{setTimeout(flip,400);return'Changing the lights. I do enjoy a little drama.'}],
- [/radar|gesture|wearable|ble\b/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
+ [/radar|gesture|wearable|\bble\b/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
  [/heart|pulse|doppler/,()=>{go('projects/heart');return'A heartbeat without contact. Turn the filter down to see what he was up against.'}],
  [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights.'}],
  [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron. Kindly keep the fish alive.'}],
- [/li-?fi|light link/,()=>{go('projects/lifi');return'Data by lamp. Send a message and watch the bits.'}],
+ [/li[- ]?fi|light link/,()=>{go('projects/lifi');return'Data by lamp. Send a message and watch the bits.'}],
  [/\barm\b|robot/,()=>{go('projects/arm');return'The robotic arm. I have asked for a pair. No answer yet.'}],
- [/jarvis|yourself|are you|real/,()=>{go('projects/jarvis');return'Here I follow a script. The real one hears his name, searches Shishir’s files and rings his alarms.'}],
- [/contact|email|hire|reach|linkedin|\bjob\b/,()=>{go('contact');return'You may write to him at shishir.girish@gmail.com.'}],
+ [/jarvis|yourself|are you (a |an )?(real|human|bot|ai)|\breal\b/,()=>{go('projects/jarvis');return'Here I follow a script. The real one hears his name, searches Shishir’s files and rings his alarms.'}],
+ [/contact|e?mail|hire|available|reach|linkedin|\bjob\b/,()=>{go('contact');return'You may write to him at shishir.girish@gmail.com.'}],
  [/experience|intern|\bwork|resume|\bcv\b/,()=>{go('experience');return'Two internships: IIIT Bangalore and Revaron. The details are on screen.'}],
- [/skill|study|college|cgpa|\bwho\b|\bshishir\b|about (him|you)/,()=>{go('about');return'Final-year electronics student at BMS College of Engineering, CGPA 8.57, graduating in 2027.'}],
+ [/skill|study|educat|college|cgpa|where.*(based|from|live)|\bwho\b|\bshishir\b|about (him|you)/,()=>{go('about');return'Final-year electronics student at BMS College of Engineering, CGPA 8.57, graduating in 2027.'}],
  [/project|show|tour|built|build/,()=>{go('projects');return'Seven projects. I would start with the radar, though I am biased towards the assistant.'}],
  [/\bhi\b|hello|hey|namaste/,()=>'Good day. Shall I show you around?'],
  [/thank|bye/,()=>'At your service.']];
