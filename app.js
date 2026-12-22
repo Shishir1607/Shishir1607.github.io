@@ -182,7 +182,7 @@ $('note').oninput=note;$('send-mail').onclick=()=>{wire.state.boost=90};note();
 addEventListener('resize',redraw);addEventListener('scroll',redraw,{passive:true});
 
 /* ---------- Jarvis, a scripted guide ---------- */
-let voice=false,typing=0;
+let typing=0;
 const go=h=>{location.hash=h};
 const RULES=[
  [/theme|\blights?\b(?! link)|\bdark\b/,()=>{setTimeout(flip,400);return'Changing the lights. I do enjoy a little drama.'}],
@@ -201,17 +201,15 @@ const RULES=[
  [/thank|bye/,()=>'At your service.']];
 function say(t){
   const p=document.createElement('p');$('log').append(p);const me=++typing;let i=0;
-  if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.pitch=.9;speechSynthesis.speak(u)}
   const wave=()=>items.forEach(it=>{if(it.kind==='jarvis')it.state.talk=.7});
   if(reduced){p.textContent=t;$('log').scrollTop=1e5;return}
   (function type(){if(me!==typing){p.textContent=t;return}p.textContent=t.slice(0,i+=2);wave();$('log').scrollTop=1e5;if(i<t.length)setTimeout(type,24)})();
 }
 function ask(q){const m=document.createElement('p');m.className='me';m.textContent=q;$('log').append(m);const r=RULES.find(([re])=>re.test(q.toLowerCase()));say(r?r[1]():'That is beyond my script. Try the projects, his experience or how to reach him.')}
 function openJarvis(){$('butler').hidden=false;$('call').hidden=true;if(!$('log').children.length)say('Good day. I am Jarvis. What would you like to see?');if(innerWidth>680)$('q').focus()}
-function shut(){$('butler').hidden=true;$('call').hidden=false;typing++;window.speechSynthesis?.cancel()}
+function shut(){$('butler').hidden=true;$('call').hidden=false;typing++}
 $('call').onclick=openJarvis;$('bye').onclick=()=>{shut();$('call').focus()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('butler').hidden)shut()});
-$('voice').onclick=e=>{voice=!voice;e.target.textContent=voice?'Voice on':'Voice off';e.target.setAttribute('aria-pressed',voice);voice?say('Can you hear me? Splendid.'):window.speechSynthesis?.cancel()};
 $('asks').innerHTML=['Show me the projects','His experience','Switch the lights'].map(t=>`<button type="button">${t}</button>`).join('');
 $('asks').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q);$('q').value=''}};

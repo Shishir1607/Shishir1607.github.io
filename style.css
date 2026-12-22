@@ -252,7 +252,7 @@ footer{margin-top:88px}
 .node::before{left:1px}
 .node.on,.node:hover,.node:focus-visible{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .node:hover::before,.node.on::before{border-color:var(--hot);background:var(--hot)}
-.me{translate:-50% -50%;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on);box-shadow:0 0 36px var(--acc)}
+.graph .me{translate:-50% -50%;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on);box-shadow:0 0 36px var(--acc)}
 .term{background:#05070f;color:#cfd6ff;border:1px solid #232b4d;border-radius:14px;overflow:hidden;box-shadow:0 20px 44px -24px #000}
 .term p{display:flex;align-items:center;gap:6px;padding:7px 12px;border-bottom:1px solid #1b2140;font:400 11px var(--mono);color:#8e97bd}
 .term p i{width:9px;height:9px;border-radius:9px;background:#2b3358}.term p span{margin-left:8px}
