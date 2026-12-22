@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),root=document.documentElement;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const PROJECTS=[
- {id:'jarvis',cat:'AI and software',title:'Jarvis, a personal voice assistant',short:'Hands-free assistant for laptop and phone with a dry butler’s manners.',when:'October 2026 to now',tags:['Python','FastAPI','WebSocket','React','Flutter'],
+ {id:'jarvis',cat:'AI and software',title:'Jarvis, a personal voice assistant',short:'Hands-free assistant for laptop and phone with a dry butler’s manners.',when:'October 2026 to now',tags:['Python','FastAPI','WebSocket','React'],
   sum:'A hands-free assistant modelled on J.A.R.V.I.S. that answers to its name, works with an Indian accent and runs on free service tiers.',
   problem:'I wanted one assistant across my laptop, phone and voice that knew my own notes and stayed under my control.',
   did:['Chained several AI models with automatic fallback, plus a council mode where several answer in parallel.','Added tools for web search, opening apps, reading the screen, exam preparation and reminders that wake the laptop and ring the phone.','Let it search 354 of my documents read-only and cite the file it used.','Let it draft email, with no function that can send one.'],
@@ -20,7 +20,7 @@ const PROJECTS=[
   did:['Trained the network and quantized it to integers. My team wrote the Verilog.','Worked from 6,326 real readings.'],
   result:'104 parameters, 127 cycles (1.27 µs) per decision at 100 MHz.',note:'The real integer weights run in this demo.'},
  {id:'oxygen',cat:'Firmware',title:'Dissolved-oxygen monitor',short:'STM32 firmware reading an industrial sensor and switching a relay.',when:'October 2025 to May 2026',tags:['STM32F446RE','Mbed OS','RS485','Modbus RTU'],
-  sum:'Industrial work at Revaron: read a dissolved-oxygen probe reliably and act on the reading.',
+  sum:'Industrial work at Revaron Private Limited: read a dissolved-oxygen probe reliably and act on the reading.',
   problem:'The link has to reject corrupted frames, and the relay must not chatter around a threshold.',
   did:['Polled the sensor over RS485 with Modbus RTU and checked every CRC16.','Converted the returned bytes into a floating-point reading.','Switched a relay with hysteresis and logged data in Python.'],
   result:'Firmware with written test procedures and pass criteria.',note:'The tank and thresholds are simulated; the CRC is computed live.'},
@@ -190,12 +190,12 @@ const RULES=[
  [/radar|gesture|wearable|\bble\b/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
  [/heart|pulse|doppler/,()=>{go('projects/heart');return'A heartbeat without contact. Turn the filter down to see what he was up against.'}],
  [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights.'}],
- [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron. Kindly keep the fish alive.'}],
+ [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron Private Limited. Kindly keep the fish alive.'}],
  [/li[- ]?fi|light link/,()=>{go('projects/lifi');return'Data by lamp. Send a message and watch the bits.'}],
  [/\barm\b|robot/,()=>{go('projects/arm');return'The robotic arm. I have asked for a pair. No answer yet.'}],
  [/jarvis|yourself|are you (a |an )?(real|human|bot|ai)|\breal\b/,()=>{go('projects/jarvis');return'Here I follow a script. The real one hears his name, searches Shishir’s files and rings his alarms.'}],
  [/contact|e?mail|hire|available|reach|linkedin|\bjob\b/,()=>{go('contact');return'You may write to him at shishir.girish@gmail.com.'}],
- [/experience|intern|\bwork|resume|\bcv\b/,()=>{go('experience');return'Two internships: IIIT Bangalore and Revaron. The details are on screen.'}],
+ [/experience|intern|\bwork|resume|\bcv\b/,()=>{go('experience');return'Two internships: IIIT Bangalore and Revaron Private Limited. The details are on screen.'}],
  [/skill|study|educat|college|cgpa|where.*(based|from|live)|\bwho\b|\bshishir\b|about (him|you)/,()=>{go('about');return'Final-year electronics student at BMS College of Engineering, CGPA 8.57, graduating in 2027.'}],
  [/project|show|tour|built|build/,()=>{go('projects');return'Seven projects. I would start with the radar, though I am biased towards the assistant.'}],
  [/\bhi\b|hello|hey|namaste/,()=>'Good day. Shall I show you around?'],
