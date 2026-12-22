@@ -78,14 +78,19 @@ document.querySelectorAll('canvas[data-kind]').forEach(c=>add(c,c.dataset.kind))
   const SKILLS={c:'Embedded C',esp:'ESP32',sig:'Signals',py:'Python',hdl:'Verilog'};
   const NODES=[['jarvis','Jarvis',['py']],['radar','Radar and wearables',['py','sig','esp']],['net','Power manager',['hdl','py']],['oxygen','Oxygen monitor',['c']],['heart','Heartbeat sensor',['sig','esp']],['arm','Robotic arm',['esp']],['lifi','Li-Fi link',['esp','sig']]];
   const order=['hdl','py','c','sig','esp'],rows=['net','jarvis','radar','oxygen','heart','lifi','arm'];
-  const sx=matchMedia('(max-width:900px)').matches?.27:.2;
+  const sx=matchMedia('(max-width:900px)').matches?.32:.2,me=matchMedia('(max-width:900px)').matches?.89:.93;
   const at=(x,y)=>`style="left:${x*100}%;top:${y*100}%"`;
   const sy=Object.fromEntries(order.map((k,i)=>[k,.14+i*.18])),py=Object.fromEntries(rows.map((k,i)=>[k,.07+i*.143]));
-  box.insertAdjacentHTML('beforeend',order.map(k=>`<span class="skill" ${at(sx,sy[k])}>${SKILLS[k]}</span>`).join('')+NODES.map(([id,name])=>`<a class="node" href="#projects/${id}" data-id="${id}" ${at(.5,py[id])}>${name}</a>`).join('')+`<span class="me" ${at(.93,.5)}>Me</span>`);
-  for(const[id,,uses]of NODES){for(const k of uses)net.state.edges.push([[sx,sy[k]],[.5,py[id]],id]);net.state.edges.push([[.5,py[id]],[.93,.5],id])}
-  const light=id=>{net.state.on=id;redraw()};
-  box.querySelectorAll('.node').forEach(a=>{a.onpointerenter=a.onfocus=()=>light(a.dataset.id);a.onpointerleave=a.onblur=()=>light()});
-  let turn=0;setInterval(()=>{if(paused||document.hidden||box.querySelector('.node:hover,.node:focus'))return;const id=rows[turn++%rows.length];net.state.on=id;box.querySelectorAll('.node').forEach(a=>a.classList.toggle('on',a.dataset.id===id))},1800);
+  box.insertAdjacentHTML('beforeend',order.map(k=>`<span class="skill" ${at(sx,sy[k])}>${SKILLS[k]}</span>`).join('')+NODES.map(([id,name])=>`<a class="node" href="#projects/${id}" data-id="${id}" ${at(.5,py[id])}>${name}</a>`).join('')+`<span class="me" ${at(me,.5)}>Me</span>`);
+  for(const[id,,uses]of NODES){for(const k of uses)net.state.edges.push([[sx,sy[k]],[.5,py[id]],id]);net.state.edges.push([[.5,py[id]],[me,.5],id])}
+  // one highlight at a time: it cycles down the list, follows the pointer, then carries on from where the pointer left
+  let at_=-1,timer;
+  const light=id=>{net.state.on=id;box.querySelectorAll('.node').forEach(a=>a.classList.toggle('on',a.dataset.id===id));redraw()};
+  const cycle=()=>{clearInterval(timer);timer=setInterval(()=>{if(paused||document.hidden)return;at_=(at_+1)%rows.length;light(rows[at_])},1800)};
+  box.querySelectorAll('.node').forEach(a=>{
+    a.onpointerenter=a.onfocus=()=>{clearInterval(timer);at_=rows.indexOf(a.dataset.id);light(a.dataset.id)};
+    a.onpointerleave=a.onblur=cycle});
+  cycle();
 
   const pre=hero.querySelector('.term pre');
   const LOG=['$ boot shishir.g','[ ok ] firmware: STM32, ESP32','[ ok ] sensing: mmWave radar, Doppler','[ ok ] network: 104 parameters loaded','[ ok ] jarvis: at your service','ready. pick a node to open a project'];
