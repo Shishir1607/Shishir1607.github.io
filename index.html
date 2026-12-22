@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Schibsted+Grotesk:wght@400..800&family=Martian+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,20 +65,29 @@
 
 <section class="view" data-view="about" aria-label="About">
   <div class="wrap">
-    <h1>About me</h1>
-    <div class="about">
-      <div>
-        <p class="lead">I like the point where electronics meets software, where a noisy voltage turns into something a machine can act on.</p>
-        <p>Most of my work starts with a sensor. It has been a Doppler module listening for a heartbeat, a radar watching for a call for help, or an oxygen probe in a tank. I write the firmware, check the signal, and build whatever carries the result to a person.</p>
-        <p>Jarvis is the side project that shows how I like to build. I wanted an assistant that understood my accent, ran on free services and could not send an email behind my back, so I made one.</p>
-      </div>
-      <dl class="details">
-        <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
-        <div><dt>Studying</dt><dd>B.E. Electronics and Communication, BMS College of Engineering, 2023 to 2027</dd></div>
-        <div><dt>CGPA</dt><dd>8.57 out of 10</dd></div>
-        <div><dt>Focus</dt><dd>Embedded systems, firmware, sensing and applied AI</dd></div>
-      </dl>
+    <p class="status">About me</p>
+    <h1 class="claim">I make machines <em>notice things.</em></h1>
+    <p class="lead">A chest rising under a heartbeat. A hand asking for help. A tank running low on air. I like the moment a noisy voltage turns into something a machine can act on.</p>
+    <h2 class="sub">Things I have taught to pay attention</h2>
+    <ol class="noticed">
+      <li><a href="#projects/heart"><span>A microwave sensor</span><b>to find a pulse without touching anyone</b><i aria-hidden="true">→</i></a></li>
+      <li><a href="#projects/radar"><span>A radar</span><b>to spot a distress gesture, with no camera watching</b><i aria-hidden="true">→</i></a></li>
+      <li><a href="#projects/oxygen"><span>A microcontroller</span><b>to switch the air pump before the fish complain</b><i aria-hidden="true">→</i></a></li>
+      <li><a href="#projects/lifi"><span>A beam of light</span><b>to carry a message, and some music</b><i aria-hidden="true">→</i></a></li>
+      <li><a href="#projects/jarvis"><span>A butler called Jarvis</span><b>to answer to my accent and never send my email</b><i aria-hidden="true">→</i></a></li>
+    </ol>
+    <h2 class="sub">How I like to build</h2>
+    <div class="ways-of">
+      <div><h3>Measure it</h3><p>I trust a number more than a hunch: bit errors against distance, a hundred labelled radar trials, a network checked on 6,326 readings.</p></div>
+      <div><h3>Make it behave</h3><p>A relay that does not chatter. An assistant that can draft a message but cannot send one. The dull safeguards are part of the design.</p></div>
+      <div><h3>Take it all the way</h3><p>Sensor, firmware, link and the screen a person looks at. I enjoy the joins between them as much as the parts.</p></div>
     </div>
+    <dl class="details across">
+      <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+      <div><dt>Studying</dt><dd>B.E. Electronics and Communication, BMS College of Engineering, 2023 to 2027</dd></div>
+      <div><dt>CGPA</dt><dd>8.57 out of 10</dd></div>
+      <div><dt>Focus</dt><dd>Embedded systems, firmware, sensing and applied AI</dd></div>
+    </dl>
     <h2 class="sub">Skills</h2>
     <dl class="skills">
       <div><dt>Languages</dt><dd><span>C</span><span>Embedded C</span><span>C++</span><span>Python</span><span>MATLAB</span></dd></div>
@@ -162,9 +171,9 @@
   <form id="ask"><input id="q" aria-label="Message Jarvis" placeholder="Ask about a project" autocomplete="off"><button>Ask</button></form>
   <p>A scripted guide. The real Jarvis is private to Shishir.</p>
 </aside>
-<script src="bg.js?v=34"></script>
-<script src="logic.js?v=34"></script>
-<script src="demos.js?v=34"></script>
-<script src="app.js?v=34"></script>
+<script src="bg.js?v=35"></script>
+<script src="logic.js?v=35"></script>
+<script src="demos.js?v=35"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
