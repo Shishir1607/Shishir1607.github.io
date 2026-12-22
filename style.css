@@ -324,3 +324,6 @@ body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg
 /* Project controls: presets on their own row, a little air above the date */
 .ctl .presets{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px}
 .facts .tags{margin-bottom:14px}
+/* The hidden word the background line decodes */
+#decoded{position:fixed;left:50%;bottom:26px;translate:-50% 8px;padding:10px 14px 10px 24px;border-radius:10px;background:var(--card);border:1px solid var(--acc);color:var(--acc);font:700 18px var(--mono);letter-spacing:.55em;opacity:0;pointer-events:none;z-index:40;transition:opacity .3s,translate .3s}
+#decoded.on{opacity:1;translate:-50% 0}
