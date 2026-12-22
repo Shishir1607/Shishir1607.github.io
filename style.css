@@ -120,7 +120,6 @@ footer span{margin-right:auto}footer a,footer span{display:inline-flex;align-ite
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- Showpiece and art direction ---------- */
-body{background:radial-gradient(1100px 700px at 85% 0,color-mix(in srgb,var(--acc) 17%,transparent),transparent 70%),radial-gradient(800px 600px at 0 45%,color-mix(in srgb,var(--hot) 8%,transparent),transparent 70%),var(--bg)}
 h1,h2,h3{font-family:var(--big);letter-spacing:-.025em}
 h1{font-size:clamp(42px,7vw,104px);font-weight:800;line-height:.98}
 h2{font-size:clamp(30px,4.400vw,64px);font-weight:750}
@@ -274,3 +273,5 @@ footer{margin-top:88px}
 .ways-of>div:hover{translate:0 -6px;border-color:var(--acc)}.ways-of h3{font-size:25px;margin-bottom:12px}.ways-of p{color:var(--mute)}
 .details.across{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:64px}.details.across>div{border:0}
 @media(max-width:900px){.ways-of{grid-template-columns:minmax(0,1fr)}.details.across{grid-template-columns:1fr 1fr}.noticed a{grid-template-columns:minmax(0,1fr) 32px;padding:22px 4px}.noticed span{grid-column:1/-1}}
+/* A hint of blue behind every page */
+body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg)),var(--bg) 60%) fixed,var(--bg)}
