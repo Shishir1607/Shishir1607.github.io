@@ -11,11 +11,11 @@
 <meta property="og:image" content="https://shishir1607.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.classList.add('js')</script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=49" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Schibsted+Grotesk:wght@400..800&family=Martian+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,20 +47,19 @@
       <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Get in touch</a></p>
     </div>
   </div>
-  <figure class="wrap scope reveal">
-    <canvas data-demo="signal" aria-label="A noisy trace on the left that becomes a clean heartbeat on the right"></canvas>
-    <figcaption><span>Noise</span><span>Move across the trace to filter it</span><span>Signal</span></figcaption>
-  </figure>
+  <section class="wrap flow reveal" aria-labelledby="flow-h">
+    <h2 id="flow-h">From a sensor to a decision</h2>
+    <ol>
+      <li style="--i:0"><svg viewBox="0 0 120 90" aria-hidden="true"><circle class="core" cx="30" cy="45" r="7"/><path class="arc" style="--d:0" d="M45.6 29.4A22 22 0 0 1 45.6 60.6"/><path class="arc" style="--d:1" d="M58.3 16.7A40 40 0 0 1 58.3 73.3"/><path class="arc" style="--d:2" d="M71.0 4.0A58 58 0 0 1 71.0 86.0"/></svg><h3>Sense</h3><p>Radar, Doppler and oxygen probes.</p></li>
+      <li style="--i:1"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="36" y="21" width="48" height="48" rx="8"/><rect class="core blink" x="50" y="35" width="20" height="20" rx="4"/><path d="M48 21V9M48 69v12"/><path d="M60 21V9M60 69v12"/><path d="M72 21V9M72 69v12"/><path d="M36 33H24M84 33h12"/><path d="M36 45H24M84 45h12"/><path d="M36 57H24M84 57h12"/></svg><h3>Process</h3><p>Firmware on STM32 and ESP32.</p></li>
+      <li style="--i:2"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 62H24V28H40V62H48V28H72V62H80V28H96V62H112"/><path class="run" pathLength="100" d="M8 62H24V28H40V62H48V28H72V62H80V28H96V62H112"/></svg><h3>Send</h3><p>BLE, Modbus, MQTT and even light.</p></li>
+      <li style="--i:3"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 22L58 45L20 68M20 45H58"/><circle cx="20" cy="22" r="6"/><circle cx="20" cy="45" r="6"/><circle cx="20" cy="68" r="6"/><circle class="core" cx="58" cy="45" r="8"/><path class="tick" pathLength="100" d="M76 46l11 12l22-27"/></svg><h3>Decide</h3><p>Neural networks and relay logic.</p></li>
+    </ol>
+  </section>
   <dl class="wrap stats reveal">
     <div><dt>2</dt><dd>engineering internships, in research and industry</dd></div>
     <div><dt>8.57</dt><dd>CGPA out of 10, B.E. Electronics and Communication</dd></div>
-    <div><dt>93.5%</dt><dd>simulation accuracy of my team’s neural network chip design</dd></div>
-    <div><dt>379</dt><dd>automated tests passing on Jarvis</dd></div>
   </dl>
-  <div class="wrap">
-    <div class="head"><h2>Selected work</h2><a href="#projects">All projects</a></div>
-    <div class="rows" id="featured"></div>
-  </div>
 </section>
 
 <section class="view" data-view="about" aria-label="About">
@@ -90,6 +89,8 @@
     </dl>
     <h2 class="sub">Skills</h2>
     <dl class="skills">
+      <div><dt>AI</dt><dd><span>Machine learning</span><span>Neural networks</span><span>Model quantization</span><span>Computer vision</span><span>OpenCV</span><span>LLM integration</span><span>Voice assistants</span></dd></div>
+      <div><dt>Software</dt><dd><span>FastAPI</span><span>WebSocket</span><span>React</span></dd></div>
       <div><dt>Languages</dt><dd><span>C</span><span>Embedded C</span><span>C++</span><span>Python</span><span>MATLAB</span></dd></div>
       <div><dt>Hardware</dt><dd><span>STM32F446RE</span><span>ESP32</span><span>AWR6843AOP radar</span><span>PCB design</span><span>Sensor interfacing</span><span>Motor control</span></dd></div>
       <div><dt>Protocols</dt><dd><span>UART</span><span>I2C</span><span>SPI</span><span>RS485 / Modbus RTU</span><span>BLE</span><span>MQTT</span><span>TCP/IP</span><span>JTAG</span><span>PWM</span><span>ADC and DAC</span></dd></div>
@@ -149,8 +150,8 @@
         <label for="note">Your message</label>
         <textarea id="note" rows="3" maxlength="200">Hi Shishir, let’s talk.</textarea>
         <div class="chips" id="openers"></div>
-        <a class="btn transmit" id="send-mail" href="mailto:shishir.girish@gmail.com">Transmit by email <i>→</i></a>
-        <p class="small">This opens your mail app with the message filled in.</p>
+        <a class="btn transmit" id="send-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shishir.girish@gmail.com" target="_blank" rel="noopener">Transmit with Gmail <i>→</i></a>
+        <p class="small">Opens Gmail with your message filled in. Prefer another app? <a id="send-app" href="mailto:shishir.girish@gmail.com">Use your mail app</a>.</p>
       </div>
     </div>
     <div class="ways">
@@ -172,9 +173,9 @@
   <form id="ask"><input id="q" aria-label="Message Jarvis" placeholder="Ask about a project" autocomplete="off"><button>Ask</button></form>
   <p>A scripted guide. The real Jarvis is private to Shishir.</p>
 </aside>
-<script src="bg.js?v=40"></script>
-<script src="logic.js?v=40"></script>
-<script src="demos.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="bg.js?v=49"></script>
+<script src="logic.js?v=49"></script>
+<script src="demos.js?v=49"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>

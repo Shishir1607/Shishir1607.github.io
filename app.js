@@ -8,7 +8,7 @@ const PROJECTS=[
   sum:'A hands-free assistant modelled on J.A.R.V.I.S. that answers to its name, works with an Indian accent and runs on free service tiers.',
   problem:'I wanted one assistant across my laptop, phone and voice that knew my own notes and stayed under my control.',
   did:['Chained several AI models with automatic fallback, plus a council mode where several answer in parallel.','Added tools for web search, opening apps, reading the screen, exam preparation and reminders that wake the laptop and ring the phone.','Let it search 354 of my documents read-only and cite the file it used.','Let it draft email, with no function that can send one.'],
-  result:'Shared memory across phone, desktop and voice, with 379 tests passing.',note:'An illustration. The real assistant is private.'},
+  result:'Shared memory across phone, desktop and voice.',note:'An illustration. The real assistant is private.'},
  {id:'radar',cat:'Sensing',title:'Radar gestures and health wearables',short:'A radar that reads distress gestures without a camera, plus BLE wearables.',when:'June to July 2026',tags:['TI AWR6843AOP','ESP32','BLE','Python','MATLAB','UART'],
   sum:'Research work at IIIT Bangalore: detecting distress gestures with a 60 GHz radar, and building wearables that report pulse and temperature.',
   problem:'The radar’s built-in classifier recognised ten gestures, and only some of them mattered for this use.',
@@ -18,7 +18,7 @@ const PROJECTS=[
   sum:'A team project: a small neural network in hardware that chooses a processor’s power mode from its clock, temperature, load and power.',
   problem:'The decision has to be quick and cheap enough to live on the chip, using whole-number arithmetic.',
   did:['Trained the network and quantized it to integers. My team wrote the Verilog.','Worked from 6,326 real readings.'],
-  result:'93.5% simulation accuracy, 104 parameters, 127 cycles (1.27 µs) per decision at 100 MHz.',note:'The real integer weights run in this demo.'},
+  result:'104 parameters, 127 cycles (1.27 µs) per decision at 100 MHz.',note:'The real integer weights run in this demo.'},
  {id:'oxygen',cat:'Firmware',title:'Dissolved-oxygen monitor',short:'STM32 firmware reading an industrial sensor and switching a relay.',when:'October 2025 to May 2026',tags:['STM32F446RE','Mbed OS','RS485','Modbus RTU'],
   sum:'Industrial work at Revaron: read a dissolved-oxygen probe reliably and act on the reading.',
   problem:'The link has to reject corrupted frames, and the relay must not chatter around a threshold.',
@@ -59,17 +59,15 @@ function add(canvas,kind,state={}){const it={canvas,kind,state};items.push(it);r
 function follow(it){
   const move=e=>{const r=it.canvas.getBoundingClientRect();it.state.px=(e.clientX-r.left)/r.width;it.state.py=(e.clientY-r.top)/r.height;redraw()};
   it.canvas.addEventListener('pointermove',move);it.canvas.addEventListener('pointerdown',move);
-  it.canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&it.kind!=='signal'){delete it.state.px;delete it.state.py}});
+  it.canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){delete it.state.px;delete it.state.py}});
 }
 
 /* ---------- Cards ---------- */
 const card=p=>`<a class="card" href="#projects/${p.id}" data-cat="${p.cat}"><canvas data-kind="${p.id}" aria-hidden="true"></canvas><div><h3>${p.title}</h3><p>${p.short}</p><small>${p.tags.slice(0,3).join(' · ')}</small></div></a>`;
-$('featured').innerHTML=['jarvis','radar','net'].map((id,i)=>{const p=byId[id];return`<a class="row reveal" href="#projects/${id}"><div class="screen"><canvas data-kind="${id}" aria-hidden="true"></canvas></div><div class="text"><p class="when">${p.when}</p><h3>${p.title}</h3><p>${p.sum}</p><p class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</p><p class="go">View project <i>→</i></p></div></a>`}).join('');
 if(!reduced){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);redraw()}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal,#grid .card').forEach(el=>{el.classList.add('wait');io.observe(el)})}
 addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.row');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
 $('grid').innerHTML=PROJECTS.map(card).join('');
 document.querySelectorAll('canvas[data-kind]').forEach(c=>add(c,c.dataset.kind));
-follow(add(document.querySelector('[data-demo=signal]'),'signal'));
 /* ---------- Combined hero: cursor-lit lines, a skill graph and a boot log ---------- */
 {
   const hero=document.querySelector('.hero'),field=add(hero.querySelector('.field'),'field');
@@ -175,7 +173,7 @@ const wire=add(document.querySelector('[data-demo=uart]'),'uart');
 function note(){
   const t=$('note').value,ascii=t.replace(/[^\x20-\x7e]/g,'').slice(0,60);wire.state.text=ascii;
   $('bits').textContent=[...ascii.slice(0,8)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ')+(ascii.length>8?' …':'');
-  $('send-mail').href='mailto:shishir.girish@gmail.com?subject='+encodeURIComponent('Hello from your website')+'&body='+encodeURIComponent(t);redraw();
+  const su=encodeURIComponent('Hello from your website'),body=encodeURIComponent(t);$('send-mail').href='https://mail.google.com/mail/?view=cm&fs=1&to=shishir.girish@gmail.com&su='+su+'&body='+body;$('send-app').href='mailto:shishir.girish@gmail.com?subject='+su+'&body='+body;redraw();
 }
 const OPENERS={'Internship or role':'Hi Shishir, we have a role you might like.','A sensor problem':'Hi Shishir, I have a noisy signal and need a second pair of eyes.','Jarvis sent me':'Hi Shishir, your butler says you are worth talking to.'};
 $('openers').innerHTML=Object.keys(OPENERS).map(k=>`<button type="button">${k}</button>`).join('');
@@ -190,7 +188,7 @@ const RULES=[
  [/theme|\blights?\b(?! link)|\bdark\b/,()=>{setTimeout(flip,400);return'Changing the lights. I do enjoy a little drama.'}],
  [/radar|gesture|wearable|ble\b/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
  [/heart|pulse|doppler/,()=>{go('projects/heart');return'A heartbeat without contact. Turn the filter down to see what he was up against.'}],
- [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights. 93.5 per cent in simulation.'}],
+ [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights.'}],
  [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron. Kindly keep the fish alive.'}],
  [/li-?fi|light link/,()=>{go('projects/lifi');return'Data by lamp. Send a message and watch the bits.'}],
  [/\barm\b|robot/,()=>{go('projects/arm');return'The robotic arm. I have asked for a pair. No answer yet.'}],
