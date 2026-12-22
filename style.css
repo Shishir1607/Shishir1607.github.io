@@ -321,3 +321,6 @@ body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg
 .graph .part{position:absolute;top:0;left:22px;translate:0 -50%;margin:0;padding:3px 12px;border-radius:6px;background:var(--acc);color:var(--on);font:600 11px var(--mono);letter-spacing:.040em;white-space:nowrap}
 .graph>.skill{background:var(--card)}
 @media(max-width:900px){.graph .me{width:38px;height:38px;font-size:11px}}
+/* Project controls: presets on their own row, a little air above the date */
+.ctl .presets{flex-basis:100%;display:flex;flex-wrap:wrap;gap:10px}
+.facts .tags{margin-bottom:14px}

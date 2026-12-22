@@ -115,7 +115,7 @@ const CONTROLS={
   net(s,box){
     const F=[['Clock',115.3,3955.1,'MHz'],['Temperature',50,94.1,'°C'],['CPU load',1.2,100,'%'],['Power',4.1,39.66,'W']],MODES=['Sleep','Low power','Balanced','Performance'];
     const REAL=[['Idle',[9,48,41,7]],['Light load',[291,812,291,529]],['Busy',[374,803,405,531]],['Flat out',[835,571,993,531]]];
-    box.innerHTML='<output id="mode" aria-live="polite"></output>'+F.map((f,i)=>slider('f'+i,f[0],0,1000,REAL[1][1][i])).join('')+REAL.map((r,i)=>`<button type="button" data-i="${i}">${r[0]}</button>`).join('');
+    box.innerHTML='<output id="mode" aria-live="polite"></output>'+F.map((f,i)=>slider('f'+i,f[0],0,1000,REAL[1][1][i])).join('')+'<div class="presets">'+REAL.map((r,i)=>`<button type="button" data-i="${i}">${r[0]}</button>`).join('')+'</div>';
     const run=()=>{const x=F.map((_,i)=>+$('f'+i).value);x.push(Math.round((1000-x[2])*(1000-x[1])/1000));
       F.forEach((f,i)=>{const v=f[1]+x[i]/1000*(f[2]-f[1]);$(`f${i}-v`).textContent=(i===3?v.toFixed(1):Math.round(v))+' '+f[3]});
       const r=infer(x);s.acts=Demos.acts(x,r);$('mode').textContent=MODES[r.mode];redraw()};

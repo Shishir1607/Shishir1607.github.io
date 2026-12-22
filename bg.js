@@ -24,9 +24,9 @@ const path=pts=>{x.beginPath();x.moveTo(...pts[0]);for(let k=1;k<pts.length;k++)
 function draw(){
   x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';x.strokeStyle=x.fillStyle=acc;
   const dim=W<700?.5:1;
-  const home=document.querySelector('.view.on[data-view=home]');
+  const home=document.querySelector('.view.on[data-view=home],.view.on[data-view=project],.view.on[data-view=experience]');
   chips.forEach((c,j)=>{
-    if(home&&c.side>0)return;                 // the home page graph has the right side to itself
+    if(home&&c.side>0)return;                 // home graph, project and experience text keep the right side to themselves
     const near=(c.side<0?mx<c.reach:mx>W-c.reach)&&my>c.top-60&&my<c.top+c.h+60?1.8:1,left=c.side<0?c.edge:W-c.edge-c.cw;
     x.lineWidth=1.2;x.globalAlpha=.48*dim*near;x.beginPath();x.roundRect(left,c.top,c.cw,c.h,5);x.stroke();
         for(let i=0;i<c.n;i++){const y=c.top+9+i*c.gap;x.fillRect(c.side<0?left+c.cw:left-7,y-2,7,4);x.fillRect(c.side<0?left-6:left+c.cw,y-2,6,4)}
