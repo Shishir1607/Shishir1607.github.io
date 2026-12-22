@@ -9,11 +9,11 @@ const PROJECTS=[
   problem:'I wanted one assistant across my laptop, phone and voice that knew my own notes and stayed under my control.',
   did:['Chained several AI models with automatic fallback, plus a council mode where several answer in parallel.','Added tools for web search, opening apps, reading the screen, exam preparation and reminders that wake the laptop and ring the phone.','Let it search 354 of my documents read-only and cite the file it used.','Let it draft email, with no function that can send one.'],
   result:'Shared memory across phone, desktop and voice, with 379 tests passing.',note:'An illustration. The real assistant is private.'},
- {id:'radar',cat:'Sensing',title:'mmWave gesture and fall detection',short:'Tuned a radar’s on-chip neural network to spot distress without a camera.',when:'June to July 2026',tags:['TI AWR6843AOP','Python','MATLAB','UART'],
-  sum:'Research work at IIIT Bangalore on detecting distress gestures and falls with a 60 GHz radar, so no camera has to watch anyone.',
-  problem:'The radar’s built-in classifier recognised ten classes, and only some of them mattered for this use.',
-  did:['Suppressed 5 of the 10 classes without retraining the network.','Wrote a Python capture pipeline running at 921,600 baud.','Recorded 100 labelled trials across 5 classes and validated them in MATLAB.'],
-  result:'A narrower detector with a labelled data set behind it.',note:'A simulated radar view. Move your pointer to be the hand.'},
+ {id:'radar',cat:'Sensing',title:'Radar gestures and health wearables',short:'A radar that reads distress gestures without a camera, plus BLE wearables.',when:'June to July 2026',tags:['TI AWR6843AOP','ESP32','BLE','Python','MATLAB','UART'],
+  sum:'Research work at IIIT Bangalore: detecting distress gestures with a 60 GHz radar, and building wearables that report pulse and temperature.',
+  problem:'The radar’s built-in classifier recognised ten gestures, and only some of them mattered for this use.',
+  did:['Suppressed 5 of the 10 classes without retraining the network.','Wrote a Python capture pipeline running at 921,600 baud.','Recorded 100 labelled trials across 5 classes and validated them in MATLAB.','Built ESP32 wearables with pulse and temperature sensors, reporting over BLE to a Raspberry Pi gateway.'],
+  result:'A narrower gesture detector with a labelled data set, and wearables feeding a clinical monitoring system.',note:'A simulated view of the radar and the wearable. Move your pointer to move the hand.'},
  {id:'net',cat:'AI and software',title:'Neural network power manager',short:'A 104-parameter network that picks a CPU’s power mode in hardware.',when:'February to May 2026',tags:['Verilog','Quantization','Python','FPGA/ASIC flow'],
   sum:'A team project: a small neural network in hardware that chooses a processor’s power mode from its clock, temperature, load and power.',
   problem:'The decision has to be quick and cheap enough to live on the chip, using whole-number arithmetic.',
@@ -33,7 +33,7 @@ const PROJECTS=[
   sum:'A five-degree-of-freedom arm driven from a browser.',
   problem:'Five servos had to move together and be controllable without a cable to a PC.',
   did:['Built it on an ESP-WROOM-32 with MG996 and MG90 servos.','Added a camera for computer vision.','Wrote the web interface that drives the joints.'],
-  result:'A working arm controlled from a web page.',note:'A two-joint illustration. Point to make it reach.'},
+  result:'A working arm controlled from a web page.',note:'A two-joint illustration. It stacks a block on its own; point to take over.'},
  {id:'lifi',cat:'Hardware',title:'Li-Fi data link',short:'Sending data, and music, between two ESP32s using light.',when:'April to May 2025',tags:['ESP32','UART','Optics','BER testing'],
   sum:'A wireless link that uses a light beam in place of radio.',
   problem:'Room light and distance both corrupt an optical signal.',
@@ -78,7 +78,7 @@ follow(add(document.querySelector('[data-demo=signal]'),'signal'));
 
   const box=hero.querySelector('.graph'),net=add(box.querySelector('canvas'),'graph',{edges:[]});
   const SKILLS={c:'Embedded C',esp:'ESP32',sig:'Signals',py:'Python',hdl:'Verilog'};
-  const NODES=[['jarvis','Jarvis',['py']],['radar','mmWave radar',['py','sig']],['net','Power manager',['hdl','py']],['oxygen','Oxygen monitor',['c']],['heart','Heartbeat sensor',['sig','esp']],['arm','Robotic arm',['esp']],['lifi','Li-Fi link',['esp','sig']]];
+  const NODES=[['jarvis','Jarvis',['py']],['radar','Radar and wearables',['py','sig','esp']],['net','Power manager',['hdl','py']],['oxygen','Oxygen monitor',['c']],['heart','Heartbeat sensor',['sig','esp']],['arm','Robotic arm',['esp']],['lifi','Li-Fi link',['esp','sig']]];
   const order=['hdl','py','c','sig','esp'],rows=['net','jarvis','radar','oxygen','heart','lifi','arm'];
   const at=(x,y)=>`style="left:${x*100}%;top:${y*100}%"`;
   const sy=Object.fromEntries(order.map((k,i)=>[k,.14+i*.18])),py=Object.fromEntries(rows.map((k,i)=>[k,.07+i*.143]));
@@ -188,7 +188,7 @@ let voice=false,typing=0;
 const go=h=>{location.hash=h};
 const RULES=[
  [/theme|\blights?\b(?! link)|\bdark\b/,()=>{setTimeout(flip,400);return'Changing the lights. I do enjoy a little drama.'}],
- [/radar|gesture|fall/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
+ [/radar|gesture|wearable|ble\b/,()=>{go('projects/radar');return'The radar work from IIIT Bangalore. Do wave; it notices.'}],
  [/heart|pulse|doppler/,()=>{go('projects/heart');return'A heartbeat without contact. Turn the filter down to see what he was up against.'}],
  [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights. 93.5 per cent in simulation.'}],
  [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron. Kindly keep the fish alive.'}],
