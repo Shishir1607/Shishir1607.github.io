@@ -327,3 +327,5 @@ body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg
 /* The hidden word the background line decodes */
 #decoded{position:fixed;left:50%;bottom:26px;translate:-50% 8px;padding:10px 14px 10px 24px;border-radius:10px;background:var(--card);border:1px solid var(--acc);color:var(--acc);font:700 18px var(--mono);letter-spacing:.55em;opacity:0;pointer-events:none;z-index:40;transition:opacity .3s,translate .3s}
 #decoded.on{opacity:1;translate:-50% 0}
+/* A touch more gradient: blue from the top left, a hint of violet from the bottom right */
+body{background:radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,#8a5cf6 11%,transparent),transparent 70%) fixed,linear-gradient(165deg,color-mix(in srgb,var(--acc) 17%,var(--bg)),var(--bg) 65%) fixed,var(--bg)}
