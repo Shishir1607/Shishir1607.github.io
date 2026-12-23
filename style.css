@@ -329,3 +329,6 @@ body{background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 11%,var(--bg
 #decoded.on{opacity:1;translate:-50% 0}
 /* A touch more gradient: blue from the top left, a hint of violet from the bottom right */
 body{background:radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,#8a5cf6 11%,transparent),transparent 70%) fixed,linear-gradient(165deg,color-mix(in srgb,var(--acc) 17%,var(--bg)),var(--bg) 65%) fixed,var(--bg)}
+/* Contact now has four cards: two by two, one column on phones */
+.ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){.ways{grid-template-columns:minmax(0,1fr)}}
