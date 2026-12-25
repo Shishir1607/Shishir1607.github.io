@@ -130,9 +130,9 @@ function flappy(x,w,h,t,s,c){              // plays itself until someone presses
   dot(x,'#052b25',62,46,11);dot(x,'#c25a2c',62-2*q,46+2,9);dot(x,up?'#ffd3b2':'#ff9e66',62,46-(up?0:3),9);
   x.restore();
 }
-/* Li-Fi: two boards on a table, and a message crossing between them as flashes. */
+/* Li-Fi: two boards on a table, and a message crossing between them as Morse code. */
 function lifi(x,w,h,t,s,c){
-  back(x,w,h,'#5a4612','#0e100f');const bits=s.bits??(s.bits=[...encode('hello'),1,1,1,1]),n=s.span??30,head=s.head??t*9,cur=floor(head),frac=head-cur,at=k=>k<0?1:bits[k%bits.length],on=at(cur),got=at(cur-n+1),W=world(x,w,h,look(s,t,-.24,.1),{S:min(w/3.4,h/1.95),cy:h*.55}),{P,box,path,S}=W,k=max(.6,S/130),A=-.98,B=.98,Z=.42,LIGHT='#ffd966';
+  back(x,w,h,'#5a4612','#0e100f');if(!s.bits)Object.assign(s,morse('hello')),s.bits.push(0,0,0,0,0,0);const bits=s.bits,n=s.span??30,head=s.head??t*9,cur=floor(head),frac=head-cur,at=k=>k<0?0:bits[k%bits.length],on=at(cur),got=at(cur-n+1),W=world(x,w,h,look(s,t,-.24,.1),{S:min(w/3.4,h/1.95),cy:h*.55}),{P,box,path,S}=W,k=max(.6,S/130),A=-.98,B=.98,Z=.42,LIGHT='#ffd966';
   box(0,.1,-.08,3.1,1.75,.08,'#2f3b33');
   const board=X=>{box(X,-.25,0,.42,.62,.07,'#1a9273');box(X,-.4,.07,.24,.22,.05,'#cfd8dc');for(let i=0;i<6;i++)for(const d of[-.18,.18]){const p=P(X+d,-.5+i*.1,.075);dot(x,'#f6cf7c',p[0],p[1],1.5*k)}};board(-1.22);board(1.22);
   const y=-.2,a=P(A,y,Z),b1=P(B,y-.24,Z+.18),b2=P(B,y+.24,Z-.18);poly(x,[a,b1,b2],LIGHT,.13+on*.05);
@@ -140,12 +140,12 @@ function lifi(x,w,h,t,s,c){
   for(let i=n-1;i>=0;i--)if(at(cur-i)){const u=min(1,(i+frac)/n),p=P(A+(B-A)*u,y,Z),r=(4+u*9)*k;x.globalAlpha=.16;dot(x,LIGHT,p[0],p[1],r*2.1);x.globalAlpha=.42;dot(x,'#ffe9a3',p[0],p[1],r);x.globalAlpha=.95;dot(x,'#fffbe6',p[0],p[1],r*.42)}x.globalAlpha=1;
   const l=P(-1.04,y,Z);if(on)glow(x,l[0],l[1],10*k,'#fff3bf');else dot(x,'#8a8463',l[0],l[1],10*k);
   box(1.1,y,Z-.17,.09,.4,.36,got?'#ff9b5e':'#54605f');if(got){const r=P(1.05,y,Z);glow(x,r[0],r[1],6*k,'#ffc08f',.7)}
-  // the message as it looks on the wire, one box per letter
+  // the message as Morse: short flash for a dot, long for a dash, one box per letter
   const bw=2.2/n,Y=.68,pos=i=>-1.1+(n-i-frac)*bw,cl=v=>max(-1.1,min(1.1,v)),pts=[];
   poly(x,[P(-1.1,Y,0),P(1.1,Y,0),P(1.1,Y,.42),P(-1.1,Y,.42)],'#0a1512',.72);
   for(let i=n;i>=-1;i--){const z=.05+at(cur-i)*.15;pts.push([cl(pos(i)),Y,z],[cl(pos(i)+bw),Y,z])}path(pts,'#6ff0d4',2);
-  const Q=bits.length,z=max(10,15*k);for(let j=cur-n-10;j<=cur;j++){if(j<0||j%Q%10||j%Q+9>=Q-3)continue;const e=j%Q;let v=0;for(let m=0;m<8;m++)v|=bits[e+1+m]<<m;const X=pos(cur-j),m=X+bw*5;if(m<-1.02||m>1.02)continue;poly(x,[P(cl(X+.01),Y,.02),P(cl(X+bw*10-.01),Y,.02),P(cl(X+bw*10-.01),Y,.4),P(cl(X+.01),Y,.4)],'#6ff0d4',.14);const p=P(m,Y,.31);words(x,v===32?'␣':String.fromCharCode(v),p[0],p[1],z,'#fff','center')}
-  const f=max(10,min(15,h*.045));pill(x,'Send',12,14+f,f,'#2b2002',LIGHT);pill(x,'Receive',w-12,14+f,f,got?'#2b0f02':'#ffe9c9',got?'#ff9b5e':'#4b3d1a','right');
+  const Q=bits.length,z=max(10,15*k);let say='';for(let e=max(0,floor((cur-n-24)/Q));e<=floor(cur/Q);e++)for(const m of s.marks){const j=e*Q+m.start;if(j>cur)continue;if(j+m.len+2>cur)say=m.c+'  '+m.code.replace(/\./g,'•').replace(/-/g,'–');const a=pos(cur-j),b=a+bw*m.len,mid=(a+b)/2;if(mid<-1.04||mid>1.04)continue;poly(x,[P(cl(a-.02),Y,.02),P(cl(b+.02),Y,.02),P(cl(b+.02),Y,.4),P(cl(a-.02),Y,.4)],'#6ff0d4',.16);const p=P(mid,Y,.31);words(x,m.c,p[0],p[1],z,'#fff','center')}
+  const f=max(10,min(15,h*.045));pill(x,say?'Send  '+say:'Send',12,14+f,f,'#2b2002',LIGHT);pill(x,'Receive',w-12,14+f,f,got?'#2b0f02':'#ffe9c9',got?'#ff9b5e':'#4b3d1a','right');
 }
 /* Robotic arm: yellow and black like the real one, sorting a block between three pads. */
 function arm(x,w,h,t,s,c){

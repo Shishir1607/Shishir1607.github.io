@@ -14,7 +14,20 @@ function infer(x){const h1=relu(layer(W1,B1,x)),h2=relu(layer(W2,B2,h1)),z=layer
 
 // UART 8N1: start bit, eight data bits (LSB first), stop bit.
 const encode=s=>[...s].flatMap(c=>{const n=c.charCodeAt(0);return[0,...Array.from({length:8},(_,i)=>n>>i&1),1]});
-function decoder(){let n=-1,v=0;return b=>{if(n<0){if(!b){n=0;v=0}return}if(n<8){v|=b<<n++;return}n=-1;return b?String.fromCharCode(v):undefined}}
+
+// Morse code for the Li-Fi link, with standard timing: dot 1, dash 3, gap 1, between letters 3, between words 7.
+const MORSE=Object.fromEntries('A.- B-... C-.-. D-.. E. F..-. G--. H.... I.. J.--- K-.- L.-.. M-- N-. O--- P.--. Q--.- R.-. S... T- U..- V...- W.-- X-..- Y-.-- Z--.. 0----- 1.---- 2..--- 3...-- 4....- 5..... 6-.... 7--... 8---.. 9----.'.split(' ').map(v=>[v[0],v.slice(1)]).concat([['.','.-.-.-'],[',','--..--'],['?','..--..'],['!','-.-.--'],['/','-..-.'],['-','-....-']]));
+const LETTER=Object.fromEntries(Object.entries(MORSE).map(([a,b])=>[b,a]));
+const clean=t=>[...t.toUpperCase()].filter(c=>c===' '||MORSE[c]).join('').replace(/ +/g,' ').trim();
+function morse(text){                                    // the light, unit by unit, and where each letter sits
+  const bits=[],marks=[];
+  for(const c of clean(text)){if(c===' '){bits.push(0,0,0,0);continue}
+    const start=bits.length;[...MORSE[c]].forEach((d,i)=>{if(i)bits.push(0);bits.push(...(d==='.'?[1]:[1,1,1]))});marks.push({c,code:MORSE[c],start,len:bits.length-start});bits.push(0,0,0)}
+  return{bits,marks}}
+function demorse(){let on=0,off=0,code='';return b=>{      // the receiver: long or short flash, then the gap says when a letter ends
+  if(b){on++;off=0;return}
+  if(on){code+=on>=2?'-':'.';on=0}
+  off++;if(off===3&&code){const c=LETTER[code]||'?';code='';return c}if(off===7)return' '}}
 
 function crc16(bytes){let c=0xffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=c&1?c>>1^0xa001:c>>1}return[c&255,c>>8]}
 const floatBytes=f=>{const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f);return[0,1,2,3].map(i=>d.getUint8(i))};
@@ -39,4 +52,4 @@ function spectrum(start,N=512,rate=100,bins=24){
   const L=mag[p-1],R=mag[p+1],c=L-2*mag[p]+R,o=c<0?Math.max(-.5,Math.min(.5,.5*(L-R)/c)):0;
   return{mag,lo,hi,peak:p,bpm:Math.round((p+o)*rate/N*60)}}
 
-if(typeof module!=='undefined')module.exports={infer,encode,decoder,crc16,floatBytes,flappyNew,flappyStep,spectrum};
+if(typeof module!=='undefined')module.exports={infer,encode,morse,demorse,clean,crc16,floatBytes,flappyNew,flappyStep,spectrum};

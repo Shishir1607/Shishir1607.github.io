@@ -41,11 +41,11 @@ const PROJECTS=[
   problem:'The whole game, from physics to drawing, has to fit into a steady 30 frames a second on a small chip.',
   did:['Wrote the game loop with a fixed 30 frames a second limiter.','Added gravity, flapping and collision checks.','Made pipes with random gaps, and a game over screen that restarts on its own.','Drove the OLED screen over I2C and read the button with an internal pull-up.'],
   result:'A playable game in about 90 lines of C++.',note:'This copy uses the same numbers as the ESP32 code. Only the score is new.'},
- {id:'lifi',code:'https://github.com/Shishir1607/Shishir-s-LIFI-Project',cat:'Hardware',title:'Li-Fi data link',short:'Sending data, and music, between two ESP32s using light.',when:'April to May 2025',tags:['ESP32','UART','Optics','BER testing'],
+ {id:'lifi',code:'https://github.com/Shishir1607/Shishir-s-LIFI-Project',cat:'Hardware',title:'Li-Fi data link',short:'Sending Morse code, and music, between two ESP32s using light.',when:'April to May 2025',tags:['ESP32','Morse code','Optics','BER testing'],
   sum:'A wireless link that uses a light beam in place of radio.',
   problem:'Room light and distance both corrupt an optical signal.',
-  did:['Built an ESP32-to-ESP32 link that frames each character like a UART byte.','Measured bit error rate against distance and ambient light, with logging automated in Python.','Streamed music across the link.'],
-  result:'A working link with its limits measured.',note:'Real UART framing, slowed down so you can see every flash.'}];
+  did:['Built an ESP32-to-ESP32 link that turns letters and numbers into Morse code, using a Morse library, and sends them as flashes of light.','Measured bit error rate against distance and ambient light, with logging automated in Python.','Streamed music across the link.'],
+  result:'A working link with its limits measured.',note:'Real Morse code: a short flash is a dot, a long one is a dash. Type your own message.'}];
 const byId=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
 
 /* ---------- Drawing ---------- */
@@ -84,7 +84,7 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 
 /* ---------- The reel of projects under my name ---------- */
 {
-  const SHOW=[['arm','Robotic arm','You drive it from a browser',1],['radar','Radar gestures','Notices a call for help',1],['flappy','Flappy Bird','My game, on a tiny ESP32 screen'],['heart','Heartbeat detector','Finds a pulse without touching you',1],['jarvis','Jarvis','My own voice assistant',1],['lifi','Li-Fi link','Sends messages with light'],['net','Neural network','A tiny brain in a chip, layer by layer',1],['oxygen','Oxygen monitor','Watches the water for fish',1]];
+  const SHOW=[['arm','Robotic arm','You drive it from a browser',1],['radar','Radar gestures','Notices a call for help',1],['flappy','Flappy Bird','My game, on a tiny ESP32 screen'],['heart','Heartbeat detector','Finds a pulse without touching you',1],['jarvis','Jarvis','My own voice assistant',1],['lifi','Li-Fi link','Sends Morse code with light'],['net','Neural network','A tiny brain in a chip, layer by layer',1],['oxygen','Oxygen monitor','Watches the water for fish',1]];
   const reel=$('reel');reel.innerHTML=SHOW.map(([id,name,line,photo])=>`<a href="#projects/${id}" draggable="false">${photo?`<img src="img/r-${id}.webp" width="640" height="720" alt="" draggable="false" decoding="async">`:'<canvas aria-hidden="true"></canvas>'}<span><b>${name}</b>${line}</span></a>`).join('');
   const cards=[...reel.children];cards.forEach((c,i)=>{if(!SHOW[i][3])add(c.firstElementChild,SHOW[i][0]).lite=true});
   let W=0,step=0,pos=0,speed=0,goal=null,from=null,moved=0,over=false,then=0;
@@ -151,9 +151,9 @@ const CONTROLS={
   lifi(s,box){
     box.innerHTML='<form id="send"><input id="msg" aria-label="Message to send" maxlength="14" value="hello" autocomplete="off"><button>Send</button></form><output id="rx" aria-live="polite">&nbsp;</output>';
     let feed,got,rx;s.span=32;
-    const load=t=>{s.bits=[...encode(t),...Array(45).fill(1)];s.head=0;got=0;rx='';feed=decoder();$('rx').textContent=' '};load('hello');
-    $('send').onsubmit=e=>{e.preventDefault();const t=$('msg').value.replace(/[^\x20-\x7e]/g,'').trim()||'hello';load(t);if(paused){$('rx').textContent=t;redraw()}};
-    detailTick=dt=>{s.head+=dt*14;while(got<s.bits.length&&s.head-got>=s.span){const ch=feed(s.bits[got++]);if(ch)$('rx').textContent=rx+=ch}if(got>=s.bits.length)load($('msg').value||'hello')}},
+    const load=t=>{Object.assign(s,morse(t));s.bits.push(...Array(45).fill(0));s.head=0;got=0;rx='';feed=demorse();$('rx').textContent='\u00a0'};load('hello');
+    $('send').onsubmit=e=>{e.preventDefault();const t=clean($('msg').value)||'HELLO';load(t);if(paused){$('rx').textContent=t;redraw()}};
+    detailTick=dt=>{s.head+=dt*11;while(got<s.bits.length&&s.head-got>=s.span){const ch=feed(s.bits[got++]);if(ch)$('rx').textContent=rx+=ch}if(got>=s.bits.length)load(clean($('msg').value)||'HELLO')}},
   flappy(s,box,it){box.innerHTML='<button type="button" class="go" id="flap2">Play</button><output id="score2" class="score"></output>';playable(it,'flap2','score2')},
   jarvis(s,box){box.innerHTML='<button type="button" id="talk">Talk to the site’s Jarvis</button>';$('talk').onclick=openJarvis}
 };
@@ -230,7 +230,7 @@ const RULES=[
  [/heart|pulse|doppler/,()=>{go('projects/heart');return'A heartbeat without contact. Turn the filter down to see what he was up against.'}],
  [/neural|network|chip|power|verilog|asic/,()=>{go('projects/net');return'The power manager, running its original weights.'}],
  [/fish|oxygen|modbus|stm32|firmware/,()=>{go('projects/oxygen');return'The oxygen monitor from Revaron Private Limited. Kindly keep the fish alive.'}],
- [/li[- ]?fi|light link/,()=>{go('projects/lifi');return'Data by lamp. Send a message and watch the bits.'}],
+ [/li[- ]?fi|light link/,()=>{go('projects/lifi');return'Morse code by lamp. Send a message and watch it flash.'}],
  [/game|flappy|bird|\bplay\b|bored/,()=>{go('projects/flappy');return'A game, in working hours. I shall not tell anyone. Press Play, then tap to flap.'}],
  [/\barm\b|robot/,()=>{go('projects/arm');return'The robotic arm. I have asked for a pair. No answer yet.'}],
  [/jarvis|yourself|are you (a |an )?(real|human|bot|ai)|\breal\b/,()=>{go('projects/jarvis');return'Here I follow a script. The real one hears his name, searches Shishir’s files and rings his alarms.'}],
