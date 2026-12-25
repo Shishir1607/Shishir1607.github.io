@@ -19,4 +19,24 @@ function decoder(){let n=-1,v=0;return b=>{if(n<0){if(!b){n=0;v=0}return}if(n<8)
 function crc16(bytes){let c=0xffff;for(const b of bytes){c^=b;for(let i=0;i<8;i++)c=c&1?c>>1^0xa001:c>>1}return[c&255,c>>8]}
 const floatBytes=f=>{const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f);return[0,1,2,3].map(i=>d.getUint8(i))};
 
-if(typeof module!=='undefined')module.exports={infer,encode,decoder,crc16,floatBytes};
+// Flappy Bird from FlappyBird.ino: a 128x64 screen, 30 steps a second, same numbers. The score is an extra for the web.
+const flappyNew=()=>({y:32,v:0,px:128,ph:20,score:0});
+function flappyStep(g,pressed,rand=Math.random){          // returns true when the bird crashes
+  g.v+=.3;g.y+=g.v;if(pressed)g.v=-3;
+  g.px--;if(g.px<-10){g.px=128;g.ph=10+Math.floor(rand()*14)}
+  if(g.y<0||g.y>64)return true;
+  if(g.px<20&&g.px>10&&(g.y<g.ph||g.y>g.ph+30))return true;
+  if(g.px===10)g.score++;return false}
+
+// The same recipe as heart_rate_monitor.ino: 512 samples at 100 Hz, mean removed, Hamming window, strongest peak from 60 to 120 BPM.
+const hash=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const noisy=i=>Math.sin(i*.0754)+(hash(i)+hash(i+9999)-1)*5+1.3*Math.sin(i*.2136);       // made-up input: a 72 BPM pulse, random noise and a steady hum
+function spectrum(start,N=512,rate=100,bins=24){
+  const v=Array.from({length:N},(_,i)=>noisy(start+i)),m=v.reduce((a,b)=>a+b)/N,mag=[];
+  v.forEach((x,i)=>v[i]=(x-m)*(.54-.46*Math.cos(2*Math.PI*i/(N-1))));
+  for(let k=0;k<bins;k++){let a=0,b=0;for(let i=0;i<N;i++){const w=2*Math.PI*k*i/N;a+=v[i]*Math.cos(w);b+=v[i]*Math.sin(w)}mag.push(Math.hypot(a,b))}
+  const lo=Math.floor(N/rate),hi=Math.floor(2*N/rate+.5);let p=lo;for(let k=lo;k<=hi;k++)if(mag[k]>mag[p])p=k;
+  const L=mag[p-1],R=mag[p+1],c=L-2*mag[p]+R,o=c<0?Math.max(-.5,Math.min(.5,.5*(L-R)/c)):0;
+  return{mag,lo,hi,peak:p,bpm:Math.round((p+o)*rate/N*60)}}
+
+if(typeof module!=='undefined')module.exports={infer,encode,decoder,crc16,floatBytes,flappyNew,flappyStep,spectrum};
