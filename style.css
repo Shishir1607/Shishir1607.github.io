@@ -467,3 +467,4 @@ footer{margin-top:36px;padding:16px 0 20px}footer span{margin-right:12px}
 @media(max-width:680px){.shots.tall figcaption{font-size:15px}}
 @media(min-width:901px) and (min-height:860px){#reel{height:clamp(440px,58svh,680px)}#reel a{--w:clamp(350px,50svh,560px)}}
 @media(max-width:900px){footer{padding-bottom:40px}}
+@media(min-width:901px){.hello{grid-template-columns:minmax(0,1fr) auto;gap:48px}.hello .claim{font-size:clamp(64px,8.5vw,112px);line-height:.98;max-width:none}.hello .lead{font-size:20px;max-width:58ch}.hello img{width:clamp(250px,26vw,350px);height:auto;aspect-ratio:1;margin-right:12px}}
