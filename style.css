@@ -433,3 +433,4 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none
   .bento{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:56px 10px}.tile{padding:24px;border-radius:22px;grid-area:auto!important}.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 18px}.used a{min-height:44px}
 }
 @media(max-width:900px){.tile.tools{display:block}#story{display:flex;flex-direction:column}.tabs{order:-1;margin:0 0 10px}}
+.shots.full figcaption{padding:24px 30px 28px;font-size:16px}.shots.full b{color:var(--ink)}
