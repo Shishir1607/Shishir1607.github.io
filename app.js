@@ -58,7 +58,7 @@ function paint(it){
   const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;
   if(it.lite&&c.parentElement.style.visibility==='hidden')return;
   const d=it.lite?1:Math.min(devicePixelRatio||1,small.matches?1.5:2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
-  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const col=coloursFor(c);x.shadowColor=col.acc;x.shadowBlur=it.lite||it.kind==='net'?0:10*d;Demos[it.kind](x,w,h,clock,it.state,col);x.shadowBlur=0;it.after?.();
+  const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);const col=coloursFor(c);x.shadowColor=col.acc;x.shadowBlur=it.lite||small.matches||it.kind==='net'?0:10*d;Demos[it.kind](x,w,h,clock,it.state,col);x.shadowBlur=0;it.after?.();
 }
 let turn=0;const all=()=>{turn++;items.forEach((it,i)=>{if(paused||!it.lite||(turn+i)%4===0)paint(it)})};      // cards in the reel take turns
 const redraw=()=>{if(paused)requestAnimationFrame(all)};
@@ -184,7 +184,7 @@ function route(){
     if(p)showProject(p);
     document.querySelectorAll('.bar nav a').forEach(a=>a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     document.title=p||NAMES[page]?(p?p.title:NAMES[page])+' | Shishir G':'Shishir G | Embedded systems and firmware';
-    scrollTo(0,0);all();
+    scrollTo(0,0);if(!first||paused||!small.matches)all();
     if(!first){const h=document.querySelector('.view.on h1');h.tabIndex=-1;h.focus({preventScroll:true})}
   };
   swap();
@@ -257,6 +257,6 @@ $('asks').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)
 $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q){ask(q);$('q').value=''}};
 
 root.dataset.paused=paused;label();motion();readColours();route();
-document.fonts.ready.then(all);
-requestAnimationFrame(frame);
+const begin=()=>{all();requestAnimationFrame(frame)};      // phones show the words first, then the demos
+if(small.matches&&!paused)addEventListener('load',()=>setTimeout(begin,500),{once:true});else document.fonts.ready.then(begin);
 }
