@@ -41,11 +41,11 @@ const PROJECTS=[
   problem:'The whole game, from physics to drawing, has to fit into a steady 30 frames a second on a small chip.',
   did:['Wrote the game loop with a fixed 30 frames a second limiter.','Added gravity, flapping and collision checks.','Made pipes with random gaps, and a game over screen that restarts on its own.','Drove the OLED screen over I2C and read the button with an internal pull-up.'],
   result:'A playable game in about 90 lines of C++.',note:'This copy uses the same numbers as the ESP32 code. Only the score is new.'},
- {id:'lifi',code:'https://github.com/Shishir1607/Shishir-s-LIFI-Project',cat:'Hardware',title:'Li-Fi data link',short:'Sending Morse code, and music, between two ESP32s using light.',when:'April to May 2025',tags:['ESP32','Morse code','Optics','BER testing'],
+ {id:'lifi',code:'https://github.com/Shishir1607/Shishir-s-LIFI-Project',cat:'Hardware',title:'Li-Fi data link',short:'Sending Morse code, and music, between two ESP32s using light.',when:'April to May 2025',tags:['ESP32','Morse code','Optics','SSD1306 OLED','BER testing'],
   sum:'A wireless link that uses a light beam in place of radio.',
   problem:'Room light and distance both corrupt an optical signal.',
-  did:['Built an ESP32-to-ESP32 link that turns letters and numbers into Morse code, using a Morse library, and sends them as flashes of light.','Measured bit error rate against distance and ambient light, with logging automated in Python.','Streamed music across the link.'],
-  result:'A working link with its limits measured.',note:'Real Morse code: a short flash is a dot, a long one is a dash. Type your own message.'}];
+  did:['Made one ESP32 turn typed text into Morse code with a lookup function, and flash it from an LED.','Made a second ESP32 time each flash from a light sensor, decode the Morse and show the message on an OLED screen.','Measured bit error rate against distance and ambient light, with logging automated in Python.','Streamed music across the link.'],
+  result:'A working link with its limits measured.',note:'Real Morse code with the timing from my ESP32 code, about twice as fast. Try your own letters and numbers.'}];
 const byId=Object.fromEntries(PROJECTS.map(p=>[p.id,p]));
 
 /* ---------- Drawing ---------- */
@@ -149,11 +149,11 @@ const CONTROLS={
     const show=()=>{const r=[1,3,4,...floatBytes(s.ox)];$('frame').textContent='Modbus reply '+hex(r)+' | CRC '+hex(crc16(r));$('relay').textContent=s.pump?'Relay on, pump running':'Relay off'};show();
     detailTick=dt=>{s.ox+=((s.pump?1.75:0)-demand*1.25)*dt;if(s.ox<5.5)s.pump=true;else if(s.ox>7.5)s.pump=false;if((acc+=dt)>.25){acc=0;show()}}},
   lifi(s,box){
-    box.innerHTML='<form id="send"><input id="msg" aria-label="Message to send" maxlength="14" value="hello" autocomplete="off"><button>Send</button></form><output id="rx" aria-live="polite">&nbsp;</output>';
+    box.innerHTML='<form id="send"><input id="msg" aria-label="Message to send" maxlength="14" value="hello world" autocomplete="off"><button>Send</button></form><output id="rx" aria-live="polite">&nbsp;</output>';
     let feed,got,rx;s.span=32;
-    const load=t=>{Object.assign(s,morse(t));s.bits.push(...Array(45).fill(0));s.head=0;got=0;rx='';feed=demorse();$('rx').textContent='\u00a0'};load('hello');
-    $('send').onsubmit=e=>{e.preventDefault();const t=clean($('msg').value)||'HELLO';load(t);if(paused){$('rx').textContent=t;redraw()}};
-    detailTick=dt=>{s.head+=dt*11;while(got<s.bits.length&&s.head-got>=s.span){const ch=feed(s.bits[got++]);if(ch)$('rx').textContent=rx+=ch}if(got>=s.bits.length)load(clean($('msg').value)||'HELLO')}},
+    const load=t=>{Object.assign(s,morse(t));s.bits.push(...Array(45).fill(0));s.head=0;got=0;rx='';feed=demorse();$('rx').textContent='\u00a0'};load('hello world');
+    $('send').onsubmit=e=>{e.preventDefault();const t=clean($('msg').value)||'HELLO WORLD';load(t);if(paused){$('rx').textContent=t;redraw()}};
+    detailTick=dt=>{s.head+=dt*11;while(got<s.bits.length&&s.head-got>=s.span){const ch=feed(s.bits[got++]);if(ch)$('rx').textContent=rx+=ch}if(got>=s.bits.length)load(clean($('msg').value)||'HELLO WORLD')}},
   flappy(s,box,it){box.innerHTML='<button type="button" class="go" id="flap2">Play</button><output id="score2" class="score"></output>';playable(it,'flap2','score2')},
   jarvis(s,box){box.innerHTML='<button type="button" id="talk">Talk to the site’s Jarvis</button>';$('talk').onclick=openJarvis}
 };

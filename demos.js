@@ -132,7 +132,7 @@ function flappy(x,w,h,t,s,c){              // plays itself until someone presses
 }
 /* Li-Fi: two boards on a table, and a message crossing between them as Morse code. */
 function lifi(x,w,h,t,s,c){
-  back(x,w,h,'#5a4612','#0e100f');if(!s.bits)Object.assign(s,morse('hello')),s.bits.push(0,0,0,0,0,0);const bits=s.bits,n=s.span??30,head=s.head??t*9,cur=floor(head),frac=head-cur,at=k=>k<0?0:bits[k%bits.length],on=at(cur),got=at(cur-n+1),W=world(x,w,h,look(s,t,-.24,.1),{S:min(w/3.4,h/1.95),cy:h*.55}),{P,box,path,S}=W,k=max(.6,S/130),A=-.98,B=.98,Z=.42,LIGHT='#ffd966';
+  back(x,w,h,'#5a4612','#0e100f');if(!s.bits)Object.assign(s,morse('hello world')),s.bits.push(0,0,0,0,0,0);const bits=s.bits,n=s.span??30,head=s.head??t*9,cur=floor(head),frac=head-cur,at=k=>k<0?0:bits[k%bits.length],on=at(cur),got=at(cur-n+1),W=world(x,w,h,look(s,t,-.24,.1),{S:min(w/3.4,h/1.95),cy:h*.55}),{P,box,path,S}=W,k=max(.6,S/130),A=-.98,B=.98,Z=.42,LIGHT='#ffd966';
   box(0,.1,-.08,3.1,1.75,.08,'#2f3b33');
   const board=X=>{box(X,-.25,0,.42,.62,.07,'#1a9273');box(X,-.4,.07,.24,.22,.05,'#cfd8dc');for(let i=0;i<6;i++)for(const d of[-.18,.18]){const p=P(X+d,-.5+i*.1,.075);dot(x,'#f6cf7c',p[0],p[1],1.5*k)}};board(-1.22);board(1.22);
   const y=-.2,a=P(A,y,Z),b1=P(B,y-.24,Z+.18),b2=P(B,y+.24,Z-.18);poly(x,[a,b1,b2],LIGHT,.13+on*.05);
