@@ -84,7 +84,7 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(
 
 /* ---------- The reel of projects under my name ---------- */
 {
-  const SHOW=[['arm','Robotic arm','You drive it from a browser',1],['radar','Radar gestures','Notices a call for help'],['heart','Heartbeat detector','Finds a pulse without touching you',1],['flappy','Flappy Bird','My game, on a tiny ESP32 screen'],['jarvis','Jarvis','My own voice assistant',1],['net','Neural network','A tiny brain in a chip, layer by layer',1],['oxygen','Oxygen monitor','Watches the water for fish',1],['lifi','Li-Fi link','Sends messages with light']];
+  const SHOW=[['arm','Robotic arm','You drive it from a browser',1],['radar','Radar gestures','Notices a call for help',1],['flappy','Flappy Bird','My game, on a tiny ESP32 screen'],['heart','Heartbeat detector','Finds a pulse without touching you',1],['jarvis','Jarvis','My own voice assistant',1],['lifi','Li-Fi link','Sends messages with light'],['net','Neural network','A tiny brain in a chip, layer by layer',1],['oxygen','Oxygen monitor','Watches the water for fish',1]];
   const reel=$('reel');reel.innerHTML=SHOW.map(([id,name,line,photo])=>`<a href="#projects/${id}" draggable="false">${photo?`<img src="img/r-${id}.webp" width="640" height="720" alt="" draggable="false" decoding="async">`:'<canvas aria-hidden="true"></canvas>'}<span><b>${name}</b>${line}</span></a>`).join('');
   const cards=[...reel.children];cards.forEach((c,i)=>{if(!SHOW[i][3])add(c.firstElementChild,SHOW[i][0]).lite=true});
   let W=0,step=0,pos=0,speed=0,goal=null,from=null,moved=0,over=false,then=0;
