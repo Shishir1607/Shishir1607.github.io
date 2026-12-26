@@ -478,3 +478,5 @@ footer{margin-top:36px;padding:16px 0 20px}footer span{margin-right:12px}
   .noticed a{grid-template-columns:190px minmax(0,1fr) 40px;gap:8px 24px}.noticed b{font-size:clamp(24px,2.9vw,40px)}
 }
 main{overflow-x:clip}
+@media(min-width:901px){.stage:has(#talk) canvas{height:640px}}
+@media(min-width:901px) and (max-width:1120px){.stage:has(#talk) canvas{height:800px}}
