@@ -480,3 +480,6 @@ footer{margin-top:36px;padding:16px 0 20px}footer span{margin-right:12px}
 main{overflow-x:clip}
 @media(min-width:901px){.stage:has(#talk) canvas{height:770px}}
 @media(min-width:901px) and (max-width:1120px){.stage:has(#talk) canvas{height:950px}}
+
+/* Keep the send button clear on Contact */
+body:has([data-view=contact].on) #call{display:none}
