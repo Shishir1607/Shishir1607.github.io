@@ -74,37 +74,15 @@ function follow(it){
 /* ---------- Cards ---------- */
 const card=p=>`<a class="card" href="#projects/${p.id}" data-cat="${p.cat}"><canvas data-kind="${p.id}" aria-hidden="true"></canvas>${p.shots?`<img class="real" src="img/t-${p.id}.webp?v=3" width="92" height="92" alt="" loading="lazy" decoding="async">`:''}<div><span class="date">${p.when}</span><h3 role="heading" aria-level="2">${p.title}</h3><p>${p.short}</p><small>${p.tags.slice(0,3).join(' · ')}</small></div></a>`;
 if(!reduced){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);redraw()}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.reveal,#grid .card').forEach(el=>{el.classList.add('wait');io.observe(el)})}
-addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.row');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');if(!reduced&&e.pointerType==='mouse'){c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')}},{passive:true});
+const top_=()=>document.body.classList.toggle('at-top',scrollY<240);addEventListener('scroll',top_,{passive:true});top_();
+
+
 $('grid').innerHTML=PROJECTS.map(card).join('');
 document.querySelectorAll('canvas[data-kind]').forEach(c=>add(c,c.dataset.kind));
 const CATS=['All',...new Set(PROJECTS.map(p=>p.cat))];
 $('filters').innerHTML=CATS.map((c,i)=>`<button type="button" aria-pressed="${!i}">${c}</button>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('grid').querySelectorAll('.card').forEach(c=>c.hidden=b.textContent!=='All'&&c.dataset.cat!==b.textContent);redraw()});
-
-/* ---------- The reel of projects under my name ---------- */
-{
-  const SHOW=[['arm','Robotic arm','You drive it from a browser',1],['radar','Radar gestures','Notices a call for help',1],['flappy','Flappy Bird','My game, on a tiny ESP32 screen'],['heart','Heartbeat detector','Finds a pulse without touching you',1],['jarvis','Jarvis','My own voice assistant',1],['lifi','Li-Fi link','Sends Morse code with light'],['net','Neural network','A tiny brain in a chip, layer by layer',1],['oxygen','Oxygen monitor','Watches the water for fish',1]];
-  const reel=$('reel');reel.innerHTML=SHOW.map(([id,name,line,photo])=>`<a href="#projects/${id}" draggable="false">${photo?`<img src="img/r-${id}.webp" width="640" height="720" alt="" draggable="false" decoding="async">`:'<canvas aria-hidden="true"></canvas>'}<span><b>${name}</b>${line}</span></a>`).join('');
-  const cards=[...reel.children];cards.forEach((c,i)=>{if(!SHOW[i][3])add(c.firstElementChild,SHOW[i][0]).lite=true});
-  let W=0,step=0,pos=0,speed=0,goal=null,from=null,moved=0,over=false,then=0;
-  const size=()=>{W=reel.clientWidth;if(!W)return;step=Math.max(cards[0].offsetWidth+18,(W+cards[0].offsetWidth*1.3)/8);place()};
-  const place=()=>{const n=cards.length*step;cards.forEach((c,i)=>{let x=((i*step-pos)%n+n)%n;if(x>n/2)x-=n;const u=x/Math.max(W,900);          // edges turn in and come forward, like the inside of a drum
-    c.style.transform=`translateX(${x}px) translateZ(${u*u*520-90}px) rotateY(${-u*62}deg)`;c.style.visibility=Math.abs(x)>W*.5+step*1.2?'hidden':'visible'});if(paused)redraw()};
-  const tick=t=>{requestAnimationFrame(tick);const dt=Math.min((t-then)/1000,.05);then=t;if(!reel.clientWidth||scrollY>innerHeight||document.hidden)return;if(reel.clientWidth!==W)size();
-    if(from!==null)return;
-    if(goal!==null){const d=goal-pos;pos+=paused?d:d*Math.min(1,dt*7);if(Math.abs(goal-pos)<.5)goal=null;place();return}
-    const want=paused||over?0:26;speed+=(want-speed)*Math.min(1,dt*2.5);if(Math.abs(speed)>.3){pos+=speed*dt;place()}};
-  requestAnimationFrame(tick);addEventListener('resize',size);
-  reel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});reel.addEventListener('pointerleave',()=>over=false);
-  let lx=0,lt=0;
-  reel.addEventListener('pointerdown',e=>{if(e.button)return;from=lx=e.clientX;lt=e.timeStamp;moved=0;speed=0;goal=null});
-  addEventListener('pointermove',e=>{if(from===null)return;const d=e.clientX-lx;moved+=Math.abs(d);pos-=d;const q=Math.max(1,e.timeStamp-lt);speed=Math.max(-1600,Math.min(1600,-d/q*1000));lx=e.clientX;lt=e.timeStamp;if(moved>6)reel.classList.add('drag');place()},{passive:true});
-  const drop=()=>{if(from===null)return;from=null;if(paused)speed=0;setTimeout(()=>reel.classList.remove('drag'),0)};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-  reel.addEventListener('click',e=>{if(moved>6){e.preventDefault();moved=0}});
-  reel.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pos+=e.deltaX;place()}},{passive:false});
-  reel.addEventListener('focusin',e=>{const i=cards.indexOf(e.target);if(i<0||!e.target.matches(':focus-visible'))return;const n=cards.length*step;let d=((i*step-pos)%n+n)%n;if(d>n/2)d-=n;goal=pos+d});
-}
 
 /* ---------- The game ---------- */
 let best=0;try{best=+localStorage.flappy||0}catch{}
@@ -205,8 +183,8 @@ $('motion').onclick=()=>{paused=!paused;root.dataset.paused=paused;motion()};
 $('copy').onclick=async e=>{const b=e.currentTarget.querySelector('span');try{await navigator.clipboard.writeText('shishir.girish@gmail.com');b.textContent='Copied. Talk soon.'}catch{b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2000)};
 const wire=add(document.querySelector('[data-demo=uart]'),'uart');
 function note(){
-  const t=$('note').value,ascii=t.replace(/[^\x20-\x7e]/g,'').slice(0,60);wire.state.text=ascii;
-  $('bits').textContent=[...ascii.slice(0,8)].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' ')+(ascii.length>8?' …':'');
+  const t=$('note').value,bytes=[...new TextEncoder().encode(t.replace(/[‘’]/g,"'").replace(/[“”]/g,'"'))];wire.state.text=String.fromCharCode(...bytes);     // every byte of the message, as the line would carry it
+  $('bits').textContent=bytes.map(b=>b.toString(2).padStart(8,'0')).join(' ');
   const su=encodeURIComponent('Hello from your website'),body=encodeURIComponent(t);$('send-mail').href='https://mail.google.com/mail/?view=cm&fs=1&to=shishir.girish@gmail.com&su='+su+'&body='+body;$('send-app').href='mailto:shishir.girish@gmail.com?subject='+su+'&body='+body;redraw();
 }
 const OPENERS={'Internship or role':'Hi Shishir, we have a role you might like.','A sensor problem':'Hi Shishir, I have a noisy signal and need a second pair of eyes.','Jarvis sent me':'Hi Shishir, your butler says you are worth talking to.'};

@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WDTKDF7HwBG0IFTe0hj+Ule0lGlTPlK/PoUcCv5/rrs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-R0YHyCrBcpUt57E2VgCFkMJemqT7YydgOfBeJ6Z23AE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shishir G | Embedded systems and firmware</title>
 <meta name="description" content="Shishir G, final-year electronics student in Bengaluru. Firmware, sensing, radar and applied AI, with live project demos.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shishir G | Embedded systems and firmware">
-<meta property="og:description" content="Firmware, sensing, radar and applied AI. Scroll through my projects in 3D and try the demos.">
+<meta property="og:description" content="Firmware, sensing, radar and applied AI. See my projects and try the demos.">
 <meta property="og:url" content="https://shishir1607.github.io/">
-<meta property="og:image" content="https://shishir1607.github.io/og.jpg?v=194">
+<meta property="og:image" content="https://shishir1607.github.io/og.jpg?v=201">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shishir G, I give hardware its senses, above a row of real projects">
+<meta property="og:image:alt" content="Shishir G, I give hardware its senses, over four live signal traces">
 <link rel="canonical" href="https://shishir1607.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shishir G","url":"https://shishir1607.github.io/","jobTitle":"Embedded systems and firmware engineer","description":"Final-year electronics student in Bengaluru, graduating in 2027","affiliation":{"@type":"CollegeOrUniversity","name":"BMS College of Engineering"},"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["Embedded C","STM32","ESP32","FreeRTOS","mmWave radar","Verilog","Python"],"sameAs":["https://github.com/Shishir1607","https://www.linkedin.com/in/shishir-girish"]}</script>
 <meta name="twitter:card" content="summary_large_image">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.classList.add('js');document.documentElement.dataset.boot=(/^#(about|experience|contact|projects\/[a-z]|projects)/.exec(location.hash)||[0,'home'])[1].replace(/\/./,'-one')</script>
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||'dark';document.documentElement.classList.add('js');document.documentElement.dataset.boot=(/^#(about|experience|contact|projects\/[a-z]|projects)/.exec(location.hash)||[0,'home'])[1].replace(/\/./,'-one')</script>
 <link rel="icon" href="favicon.svg?v=194" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=194">
+<link rel="stylesheet" href="style.css?v=202">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,65 +40,72 @@
 <main id="main" tabindex="-1">
 
 <section class="view" data-view="home" aria-label="Home">
-  <div class="open">
-    <div class="wrap top">
-      <div><p class="status">Graduating in 2027, open to firmware roles</p><h1>Shishir G</h1></div>
-      <div class="say"><p class="tagline">I give hardware its senses.</p>
-      <p class="lead">I’m a final-year electronics engineer with internships at IIIT Bangalore and Revaron. I write the code inside small devices so they can sense the world and react to it.</p>
-      <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="Shishir_G_Resume.pdf?v=7" target="_blank" rel="noopener">See my résumé</a></p></div>
+  <div class="scopebox">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="say">
+      <p class="status">Graduating in 2027, open to firmware roles</p>
+      <h1>I give hardware its senses</h1>
+      <p class="lead">I’m Shishir G, a final-year electronics engineer with internships at IIIT Bangalore and Revaron. I write the code inside small devices so they can sense the world and react to it.</p>
+      <p class="actions"><a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="Shishir_G_Resume.pdf?v=7" target="_blank" rel="noopener">See my résumé</a></p>
     </div>
-    <nav id="reel" aria-label="My projects"></nav>
   </div>
-  <section id="story" class="wrap" aria-label="Six projects">
-    <div class="scene">
-      <div class="tells">
-        <article class="beat on" data-shape="hand">
-      <p class="when">Research intern, IIIT Bangalore, 2026</p><h2>I taught a radar to notice a call for help</h2><p class="lead">It reads hand gestures without a camera, so a patient can signal distress and keep their privacy. I also built wearables that report pulse and temperature.</p>
-      <p class="num"><b>100</b><span>gesture recordings I made and labelled to test it</span></p>
-      <p class="more"><a href="#projects/radar">See the radar →</a></p>
-        </article>
-        <article class="beat" data-shape="drop">
-      <p class="when">Embedded intern, Revaron, 2025 to 2026</p><h2>I wrote firmware that watches the water</h2><p class="lead">It reads an industrial oxygen sensor, throws away damaged messages, and switches a relay when the oxygen level needs it.</p>
-      <p class="num"><b>8</b><span>months building and testing it in industry</span></p>
-      <p class="more"><a href="#projects/oxygen">See the oxygen monitor →</a></p>
-        </article>
-        <article class="beat" data-shape="heart">
-      <p class="when">Personal project, 2025 to 2026</p><h2>I found a heartbeat without touching anyone</h2><p class="lead">A small microwave sensor picks up the tiny movement of a chest. I built the amplifier and the code that finds the pulse in the noise.</p>
-      <p class="num"><b>0</b><span>wires, straps or stickers on the body</span></p>
-      <p class="more"><a href="#projects/heart">See the heartbeat detector →</a></p>
-        </article>
-        <article class="beat" data-shape="net">
-      <p class="when">Team project, 2026</p><h2>I helped put a tiny brain in a chip</h2><p class="lead">It looks at how hard a processor is working and picks the right power mode. I trained it, then shrank it to whole numbers so it could run in hardware.</p>
-      <p class="num"><b>92.9%</b><span>correct on readings it had never seen</span></p>
-      <p class="more"><a href="#projects/net">See the neural network →</a></p>
-        </article>
-        <article class="beat" data-shape="arm">
-      <p class="when">Team project, 2025</p><h2>I gave a robot arm its nerves</h2><p class="lead">I did the electronics, the code and the web page, so you can move the arm and watch its live video from a browser.</p>
-      <p class="num"><b>5</b><span>joints you can drive from your phone</span></p>
-      <p class="more"><a href="#projects/arm">See the robotic arm →</a></p>
-        </article>
-        <article class="beat" data-shape="orb">
-      <p class="when">Personal project, 2026 to now</p><h2>And I’m building my own Jarvis</h2><p class="lead">A voice assistant for my laptop and phone. It answers from my own notes, tells me which file it used, and changes my lights when I ask.</p>
-      <p class="num"><b>354</b><span>of my documents it can search</span></p>
-      <p class="more"><a href="#projects/jarvis">Meet Jarvis →</a></p>
-        </article>
-      </div>
-      <div class="shape" aria-hidden="true"><canvas id="morph"></canvas></div>
+  <section class="wrap block" aria-labelledby="work-h">
+    <header class="title"><h2 id="work-h">Selected work</h2><a href="#projects">See all eight projects →</a></header>
+    <div class="works">
+      <a class="work reveal" href="#projects/radar">
+        <figure><img src="img/r-radar.webp" width="640" height="720" alt="Radar board, Raspberry Pi and wearable on a lab desk" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Radar gestures and health wearables</h3><p>Spots a distress gesture with no camera watching</p></div>
+        <dl><div><dt>Labelled trials</dt><dd>100</dd></div><div><dt>Built with</dt><dd>AWR6843AOP, ESP32, BLE</dd></div></dl></a>
+      <a class="work reveal" href="#projects/oxygen">
+        <figure><img src="img/h-oxygen.webp" width="640" height="720" alt="STM32 board wired to a relay and a lit LCD" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Dissolved-oxygen monitor</h3><p>Reads an industrial probe and switches a relay</p></div>
+        <dl><div><dt>Months in industry</dt><dd>8</dd></div><div><dt>Built with</dt><dd>STM32F446RE, Modbus RTU</dd></div></dl></a>
+      <a class="work reveal" href="#projects/heart">
+        <figure><img src="img/h-heart.webp" width="640" height="720" alt="Close view of the HB100 sensor board" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Contactless heartbeat detector</h3><p>Picks a pulse out of noise without touching skin</p></div>
+        <dl><div><dt>Wires on the body</dt><dd>0</dd></div><div><dt>Built with</dt><dd>HB100, ESP32, FFT</dd></div></dl></a>
+      <a class="work reveal" href="#projects/net">
+        <figure><img src="img/r-net.webp" width="640" height="720" alt="Neural network power manager" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Neural network power manager</h3><p>Picks a processor’s power mode in hardware</p></div>
+        <dl><div><dt>Test accuracy</dt><dd>92.9%</dd></div><div><dt>Built with</dt><dd>Verilog, Python</dd></div></dl></a>
+      <a class="work reveal" href="#projects/arm">
+        <figure><img src="img/r-arm.webp" width="640" height="720" alt="Yellow and black robotic arm" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Five-axis robotic arm</h3><p>Watched and driven from a web page</p></div>
+        <dl><div><dt>Joints</dt><dd>5</dd></div><div><dt>Built with</dt><dd>ESP32, MG996 servos</dd></div></dl></a>
+      <a class="work reveal" href="#projects/jarvis">
+        <figure><img src="img/r-jarvis.webp" width="640" height="720" alt="Jarvis running in a laptop window" loading="lazy" decoding="async"></figure>
+        <div class="about-it"><h3>Jarvis, a personal voice assistant</h3><p>One assistant across my laptop and phone. It knows my notes, drafts email and cannot send it</p></div>
+        <dl><div><dt>Documents it searches</dt><dd>350+</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, Flutter</dd></div></dl></a>
     </div>
-    <div class="tabs" role="group" aria-label="Choose a project"><button type="button" aria-pressed="true">Radar</button><button type="button" aria-pressed="false">Oxygen monitor</button><button type="button" aria-pressed="false">Heartbeat</button><button type="button" aria-pressed="false">Neural network</button><button type="button" aria-pressed="false">Robotic arm</button><button type="button" aria-pressed="false">Jarvis</button></div>
   </section>
-  <section class="wrap bento" aria-labelledby="me-h">
-    <div class="tile hey reveal"><h2 id="me-h">Hi, I’m Shishir</h2>
-      <p class="lead">I study electronics at BMS College of Engineering in Bengaluru, with a CGPA of 8.57. My favourite part of any project is when a noisy, wobbly signal finally starts to mean something.</p>
+
+  <section class="wrap block" aria-labelledby="chain-h">
+    <header class="title"><h2 id="chain-h">From sensor to screen</h2><p>I enjoy the joins between the parts as much as the parts</p></header>
+    <ol class="chain reveal">
+      <li><h3>Sense</h3><p>Finding the useful part in the noise</p><ul><li>60 GHz mmWave radar</li><li>Doppler and pulse sensors</li><li>Dissolved-oxygen probe</li></ul></li>
+      <li><h3>Decide</h3><p>Code that runs straight on the chip</p><ul><li>Embedded C and STM32</li><li>FreeRTOS and Mbed OS</li><li>Verilog and quantized networks</li></ul></li>
+      <li><h3>Send</h3><p>Getting it there intact</p><ul><li>UART, I2C, SPI</li><li>RS485 and Modbus RTU</li><li>BLE, MQTT, TCP/IP</li></ul></li>
+      <li><h3>Show</h3><p>The screen a person looks at</p><ul><li>Python and FastAPI</li><li>React web panels</li><li>OLED and LCD displays</li></ul></li>
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="exp-h">
+    <header class="title"><h2 id="exp-h">Experience</h2><a href="#experience">Read the details →</a></header>
+    <div class="log">
+      <a class="reveal" href="#experience"><span>June to July 2026</span><h3>IIIT Bangalore</h3><p>Research intern. Radar gestures and health wearables.</p></a>
+      <a class="reveal" href="#experience"><span>October 2025 to May 2026</span><h3>Revaron</h3><p>Embedded systems intern. Firmware for an oxygen sensor.</p></a>
+    </div>
+  </section>
+
+  <section class="wrap block duo" aria-labelledby="me-h">
+    <div class="me reveal"><img src="img/profile.webp?v=4" width="200" height="200" alt="Shishir G" loading="lazy"><h2 id="me-h">Hi, I’m Shishir</h2>
+      <p>My favourite part of any project is when a noisy, wobbly signal finally starts to mean something.</p>
       <p class="more"><a href="#about">More about me →</a></p></div>
-    <a class="tile job reveal" href="#experience"><small>June to July 2026</small><h3>IIIT Bangalore</h3><p>Research intern. Radar gestures and health wearables.</p></a>
-    <a class="tile job reveal" href="#experience"><small>October 2025 to May 2026</small><h3>Revaron</h3><p>Embedded systems intern. Firmware for an oxygen sensor.</p></a>
     <div class="tile play reveal"><h2>Play my game</h2><p>I wrote it for an ESP32 with one button and a tiny screen.</p>
       <div class="console"><canvas id="oled" role="img" aria-label="Flappy Bird on a small screen"></canvas><button type="button" id="flap">Play</button></div>
       <p class="score" id="score"></p></div>
-    <div class="tile tools reveal"><h2>What I work with</h2>
-      <ul class="kit"><li><h3>Embedded C and STM32</h3><p>Code that runs straight on the chip</p><p class="used"><a href="#projects/oxygen">Oxygen monitor</a></p></li><li><h3>ESP32</h3><p>Small wireless devices</p><p class="used"><a href="#projects/radar">Radar and wearables</a><a href="#projects/heart">Heartbeat detector</a><a href="#projects/arm">Robotic arm</a><a href="#projects/lifi">Li-Fi link</a><a href="#projects/flappy">Flappy Bird</a></p></li><li><h3>Sensors and signals</h3><p>Finding the useful part in the noise</p><p class="used"><a href="#projects/radar">Radar and wearables</a><a href="#projects/heart">Heartbeat detector</a><a href="#projects/lifi">Li-Fi link</a></p></li><li><h3>Python</h3><p>Data, testing and AI</p><p class="used"><a href="#projects/jarvis">Jarvis</a><a href="#projects/radar">Radar and wearables</a><a href="#projects/net">Power manager</a></p></li><li><h3>Verilog</h3><p>Describing hardware in code</p><p class="used"><a href="#projects/net">Power manager</a></p></li></ul></div>
   </section>
+
   <section class="wrap finale reveal">
     <h2>Have some hardware that needs a voice?</h2>
     <p class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#projects">See all eight projects</a></p>
@@ -131,7 +138,6 @@
       <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
       <div><dt>Studying</dt><dd>B.E. Electronics and Communication, BMS College of Engineering, 2023 to 2027</dd></div>
       <div><dt>CGPA</dt><dd>8.57 out of 10</dd></div>
-      <div><dt>Speaks</dt><dd>English, Kannada and Tamil, with some Hindi</dd></div>
     </dl>
     <h2 class="sub">Skills</h2>
     <dl class="skills">
@@ -224,9 +230,9 @@
   <form id="ask"><input id="q" aria-label="Message Jarvis" placeholder="Ask about a project" autocomplete="off"><button>Ask</button></form>
   <p>A scripted guide. The real Jarvis runs on Shishir’s laptop and phone.</p>
 </aside>
-<script src="story.js?v=194"></script>
+<script src="hero.js?v=202"></script>
 <script src="logic.js?v=194"></script>
 <script src="demos.js?v=194"></script>
-<script src="app.js?v=194"></script>
+<script src="app.js?v=202"></script>
 </body>
 </html>
