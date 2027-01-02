@@ -643,3 +643,4 @@ body.at-top:has([data-view=home].on) #call{opacity:0;visibility:hidden}
 @media(max-width:1000px){.works>.work{grid-column:span 6}}
 @media(max-width:600px){.works>.work{grid-column:1/-1}}
 @media(min-width:901px){.details.across{grid-template-columns:repeat(3,1fr)}}
+.name{gap:10px}.name svg{width:28px;height:28px;flex:none}.name rect{fill:#05070d;stroke:var(--line)}.name path{fill:none;stroke:#ffd84a;stroke-width:3;stroke-linecap:round}.name circle{fill:#ffd84a}
